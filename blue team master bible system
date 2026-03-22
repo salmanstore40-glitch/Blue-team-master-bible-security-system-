@@ -1,0 +1,1971 @@
+🚨 CRITICAL SECURITY ALERT — READ FIRST!
+
+GoException: no routes for location: file:///private/var/mobile/Containers/Shared/AppGroup/EF98E572-0EE4-4B43-8DCB-1C0BEDC87BEB/File%20Provider%20Storage/Downloads/enterprise_security_coverage_blue-team-master-master-bible_2026-03-22T22h07m07s.csv
+
+Please generate and publish the full book pdf. Complete ready for download the book must be explain every volume and every chapter and every topics in infinite depth and detail longer. Analyze and discuss every single aspect one by one and Please explain every chapter in infinite depth and detail. Analyze and discuss every single aspect one by one
+The download must be every volume make it download book then start the next volume
+ start the books pdf now 
+🔵 Blue Team Master Bible — Complete Infinite-Depth Edition
+Following the 11-Step Roadmap | Author: Salman Ahmed | 2026 Edition
+
+📋 Project Architecture Overview
+
+Based on your roadmap image, this Bible is structured as 11 Volumes matching your learning path:
+
+| # | Volume | Focus |
+|---|--------|-------|
+| 1 | Computer Fundamentals | Hardware, OS, Memory, Boot |
+| 2 | Networking Basics | OSI, TCP/IP, Protocols |
+| 3 | Linux & Terminal | Commands, Shell, Scripting |
+| 4 | Security Fundamentals | CIA Triad, Crypto, Auth |
+| 5 | Essential Tools | Nmap, Wireshark, Burp, Metasploit |
+| 6 | Programming & Scripting | Python, Bash, PowerShell |
+| 7 | Web Application Security | SQLi, XSS, CSRF |
+| 8 | Hands-On Practice | TryHackMe, HTB, VulnHub |
+| 9 | Blue Team & Defense | SOC, SIEM, IR, Forensics |
+| 10 | Certifications | Security+, CEH, eJPT, OSCP, CISSP |
+| 11 | Continuous Learning | Community, News, Feeds |
+
+📘 VOLUME 1 — Computer Fundamentals
+"You cannot defend what you don't understand at the atomic level"
+
+Chapter 1: Digital Logic & Binary Systems — The Language of Machines
+
+1.1 Why Binary? The Physics of Computing
+
+Every computation ever performed on every computer in history reduces to a single physical question: Is voltage present or absent?
+
+Transistors — the fundamental building blocks of all modern computing — operate as electronic switches. When sufficient voltage (typically 3.3V or 5V) is applied to the gate of a transistor, it conducts electricity. When insufficient voltage is present, it blocks current. This binary physical state maps perfectly to mathematics:
+
+HIGH voltage  →  1  →  TRUE  →  ON
+LOW voltage   →  0  →  FALSE →  OFF
+
+Why does this matter for a SOC Analyst?
+When you examine a memory dump, a network packet, or a malware sample, everything you see — strings, IPs, shellcode — is ultimately encoded as sequences of these voltage states. Understanding binary means you understand the ground truth of the data.
+
+1.2 Number Systems — Complete Mastery
+
+A SOC analyst must be fluent in four number systems simultaneously:
+
+Decimal  (Base 10): 0-9       → Human language
+Binary   (Base 2):  0,1       → Machine language  
+Octal    (Base 8):  0-7       → Unix permissions
+Hex      (Base 16): 0-9, A-F  → Memory addresses, MACs, hashes
+
+Conversion Table (First 16 numbers):
+
+| Decimal | Binary | Octal | Hex |
+|---------|--------|-------|-----|
+| 0 | 0000 | 0 | 0 |
+| 1 | 0001 | 1 | 1 |
+| 2 | 0010 | 2 | 2 |
+| 3 | 0011 | 3 | 3 |
+| 4 | 0100 | 4 | 4 |
+| 5 | 0101 | 5 | 5 |
+| 6 | 0110 | 6 | 6 |
+| 7 | 0111 | 7 | 7 |
+| 8 | 1000 | 10 | 8 |
+| 9 | 1001 | 11 | 9 |
+| 10 | 1010 | 12 | A |
+| 11 | 1011 | 13 | B |
+| 12 | 1100 | 14 | C |
+| 13 | 1101 | 15 | D |
+| 14 | 1110 | 16 | E |
+| 15 | 1111 | 17 | F |
+
+Binary → Decimal Conversion (the positional weight method):
+
+Binary: 1 0 1 1 0 1 1 0
+Weight: 128 64 32 16 8 4 2 1
+
+Calculation: 128 + 0 + 32 + 16 + 0 + 4 + 2 + 0 = 182
+
+SOC Use: "0xB6" in a packet = 10110110 = 182 decimal
+
+1.3 Bitwise Operations — The Logic of Security
+
+These operations are the foundation of:
+- Subnet masking
+- Encryption algorithms  
+- Malware obfuscation
+- Protocol flags
+
+AND  (&):  Both bits must be 1 → result is 1
+OR   (|):  Either bit is 1   → result is 1
+XOR  (^):  Bits must differ   → result is 1
+NOT  (~):  Flip every bit
+SHL  (>): Shift right (divide by 2)
+
+Critical Security Example — XOR Encryption:
+Attackers XOR malware strings to bypass AV signature scanning
+Example: "cmd.exe" hidden with XOR key 0x41
+
+plaintext = "cmd.exe"
+key = 0x41
+
+Encryption (attacker side)
+encrypted = bytes([ord(c) ^ key for c in plaintext])
+print(f"Encrypted bytes: {encrypted.hex()}")
+Output: 220d2d192f3f34
+
+Decryption (analyst side - what YOU do in SOC)
+decrypted = bytes([b ^ key for b in encrypted])
+print(f"Decrypted: {decrypted.decode()}")
+Output: cmd.exe
+
+SOC Lab: Brute-force XOR key when key is unknown
+def brute_force_xor(encrypted_bytes):
+    print("=== SOC XOR Brute Force ===")
+    for key in range(256):
+        try:
+            decrypted = bytes([b ^ key for b in encrypted_bytes])
+            result = decrypted.decode('ascii')
+Check if result contains readable ASCII
+            if all(32  dict:
+        """Convert decimal to all number systems."""
+        return {
+            "decimal": n,
+            "binary": f"0b{bin(n)[2:].zfill(8)}",
+            "octal": f"0o{oct(n)[2:]}",
+            "hex": f"0x{hex(n)[2:].upper().zfill(2)}"
+        }
+
+    def analyze_ip_address(self, ip: str) -> dict:
+        """Analyze IP address in binary — critical for subnet analysis."""
+        octets = ip.split('.')
+        binary_parts = [bin(int(o))[2:].zfill(8) for o in octets]
+        
+        result = {
+            "ip": ip,
+            "binary": '.'.join(binary_parts),
+            "hex": '.'.join([hex(int(o))[2:].upper().zfill(2) for o in octets]),
+            "decimal_value": int.from_bytes(
+                bytes(int(o) for o in octets), 'big'
+            )
+        }
+        return result
+
+    def detect_xor_obfuscation(self, hex_string: str) -> list:
+        """
+        Brute-force single-byte XOR — most common malware obfuscation.
+        SOC Use: Decode obfuscated C2 domains, commands, or shellcode.
+        """
+        try:
+            data = bytes.fromhex(hex_string)
+        except ValueError:
+            return ["Invalid hex input"]
+        
+        results = []
+        for key in range(256):
+            decoded = bytes([b ^ key for b in data])
+            try:
+                text = decoded.decode('ascii')
+                readable_ratio = sum(32  0.85:
+                    results.append({
+                        "key": f"0x{key:02X}",
+                        "key_char": chr(key) if 32  dict:
+        """Check if value causes integer overflow."""
+        max_signed = (2 ** (bits - 1)) - 1
+        max_unsigned = (2 ** bits) - 1
+        
+        return {
+            "value": value,
+            "bits": bits,
+            "max_unsigned": max_unsigned,
+            "max_signed": max_signed,
+            "unsigned_overflow": value > max_unsigned,
+            "signed_overflow": value > max_signed,
+            "wrapped_unsigned": value % (2 ** bits) if value > max_unsigned else value,
+            "risk": "HIGH - Integer Overflow!" if value > max_unsigned else "SAFE"
+        }
+
+
+def main():
+    print("=" * 60)
+    print("🔵 Blue Team Bible — Binary Analyzer Lab")
+    print("=" * 60)
+
+    analyzer = BinaryAnalyzer()
+
+Lab Task 1: Convert IP to binary (subnet analysis)
+    print("\n📌 Task 1: IP Address Binary Analysis")
+    result = analyzer.analyze_ip_address("192.168.1.100")
+    for k, v in result.items():
+        print(f"   {k:15s}: {v}")
+
+Lab Task 2: Detect XOR obfuscation
+    print("\n📌 Task 2: XOR Obfuscation Detection")
+Simulated obfuscated payload
+    test_payload = bytes([ord(c) ^ 0x55 for c in "powershell.exe"]).hex()
+    results = analyzer.detect_xor_obfuscation(test_payload)
+    for r in results[:3]:
+        print(f"   Key {r['key']}: '{r['decoded']}' (confidence: {r['confidence']})")
+
+Lab Task 3: Integer overflow check
+    print("\n📌 Task 3: Integer Overflow Security Check")
+    overflow_result = analyzer.check_integer_overflow(4294967296, 32)  # 2^32
+    for k, v in overflow_result.items():
+        print(f"   {k:18s}: {v}")
+
+
+if name == "main":
+    main()
+
+Chapter 2: Computer Architecture — Inside the Machine
+
+2.1 Von Neumann Architecture — The Foundation and Its Flaw
+
+All modern computers follow the Von Neumann model. Understanding its design reveals why every buffer overflow exploit in history is possible.
+
+┌─────────────────────────────────────────┐
+│           Von Neumann Computer          │
+│                                         │
+│  ┌─────────┐    ┌─────────────────────┐ │
+│  │   CPU   │◄──►│  Memory (RAM)       │ │
+│  │  ┌────┐ │    │  ┌───────────────┐  │ │
+│  │  │ CU │ │    │  │ INSTRUCTIONS  │  │ │
+│  │  ├────┤ │    │  │───────────────│  │ │
+│  │  │ALU │ │    │  │     DATA      │  │ │
+│  │  ├────┤ │    │  └───────────────┘  │ │
+│  │  │REG │ │    │  ← SHARED SPACE! →  │ │
+│  │  └────┘ │    └─────────────────────┘ │
+│  └────┬────┘              │             │
+│       │         ┌─────────┴───────┐     │
+│       └────────►│    I/O Devices  │     │
+│                 └─────────────────┘     │
+└─────────────────────────────────────────┘
+
+🚨 The Von Neumann Flaw: Data and Code share memory space!
+   Consequence: Shellcode injected as "data" can be EXECUTED as code!
+
+2.2 CPU Registers — The Battlefield for Exploit Writers
+
+x86-64 Register Map (Critical for reverse engineering):
+
+General Purpose Registers:
+RAX  (64-bit) │ EAX (32-bit) │ AX (16-bit) │ AL/AH (8-bit)
+               → Return values from functions
+RBX  (64-bit) │ EBX → Base register, preserved across calls
+RCX  (64-bit) │ ECX → Counter register (loop counter)
+RDX  (64-bit) │ EDX → Data register, I/O operations
+
+Pointer Registers (THE MOST IMPORTANT FOR SECURITY):
+RSP  → Stack Pointer: Points to TOP of stack
+RBP  → Base Pointer: Points to BOTTOM of stack frame  
+RIP  → Instruction Pointer: Next instruction to execute
+      ↑ EVERY exploit aims to control this register!
+
+Example: Buffer overflow changes return address = controls RIP
+
+2.3 Memory Layout — The Attacker's Map
+
+High Address (0xFFFFFFFFFFFFFFFF)
+┌─────────────────────────────────┐
+│          KERNEL SPACE           │ ← Ring 0 (off-limits to apps)
+├─────────────────────────────────┤ 0x7FFFFFFFFFFFFFFF
+│          STACK                  │
+│  ↓ grows DOWN                   │ ← Local variables, return addresses
+│  [return address] ← BUFFER HERE │    TARGET of stack overflow attacks
+│  [saved RBP     ]               │
+│  [local vars    ]               │
+│  [function args ]               │
+├─────────────────────────────────┤
+│         [unmapped]              │
+├─────────────────────────────────┤
+│           HEAP                  │
+│  ↑ grows UP                     │ ← Dynamic allocation (malloc)
+│                                 │    Target of heap overflow/use-after-free
+├─────────────────────────────────┤
+│     BSS (uninitialized data)    │
+├─────────────────────────────────┤
+│     DATA (initialized data)     │ ← Global/static variables
+├─────────────────────────────────┤
+│     TEXT (code segment)         │ ← Executable code (read-only ideally)
+└─────────────────────────────────┘
+Low Address (0x0000000000000000)
+
+💻 Lab 2.1 — CPU & Memory Reconnaissance Tool
+
+#!/usr/bin/env python3
+"""
+Blue Team Bible — Volume 1, Chapter 2
+CPU & System Architecture Analyzer
+Save as: BlueTeamBible/Vol1/labs/arch_recon.py
+"""
+
+import platform
+import struct
+import os
+import sys
+import subprocess
+
+
+def get_cpu_info() -> dict:
+    """Gather CPU architecture information for security assessment."""
+    info = {
+        "architecture": platform.machine(),
+        "processor": platform.processor(),
+        "os": platform.system(),
+        "os_version": platform.version(),
+        "python_bits": struct.calcsize("P") * 8,
+        "endianness": sys.byteorder,
+    }
+
+Check for security mitigations
+    if platform.system() == "Linux":
+        try:
+            with open("/proc/cpuinfo") as f:
+                cpuinfo = f.read()
+            info["flags"] = []
+            for line in cpuinfo.split('\n'):
+                if line.startswith("flags"):
+                    flags = line.split(':')[1].strip().split()
+Security-relevant flags
+                    security_flags = [
+                        'nx',        # No-Execute (prevents code execution in data pages)
+                        'smep',      # Supervisor Mode Execution Prevention
+                        'smap',      # Supervisor Mode Access Prevention
+                        'ibrs',      # Spectre mitigation
+                        'stibp',     # Spectre mitigation
+                        'ssbd',      # Spectre/Meltdown mitigation
+                    ]
+                    info["security_flags"] = [f for f in security_flags if f in flags]
+                    break
+        except:
+            info["security_flags"] = ["Could not read /proc/cpuinfo"]
+
+    return info
+
+
+def check_aslr() -> dict:
+    """Check Address Space Layout Randomization status."""
+    result = {"aslr": "Unknown", "risk": "Unknown"}
+
+    if platform.system() == "Linux":
+        try:
+            with open("/proc/sys/kernel/randomize_va_space") as f:
+                value = int(f.read().strip())
+            
+            aslr_map = {
+                0: ("DISABLED", "CRITICAL - No ASLR protection!"),
+                1: ("PARTIAL", "MEDIUM - Stack/VDSO randomized only"),
+                2: ("FULL", "LOW - Full ASLR enabled (recommended)")
+            }
+            result["aslr"] = aslr_mapvalue
+            result["value"] = value
+            result["risk"] = aslr_mapvalue
+        except:
+            result["aslr"] = "Cannot read ASLR status"
+
+    return result
+
+
+def check_nx_dep() -> dict:
+    """Check NX/DEP (No-Execute/Data Execution Prevention) bit."""
+    result = {}
+    
+    if platform.system() == "Linux":
+        try:
+Check if NX is enabled via CPU flags
+            with open("/proc/cpuinfo") as f:
+                cpuinfo = f.read()
+            result["nx_bit"] = "nx" in cpuinfo
+            result["status"] = (
+                "✅ ENABLED - Code cannot execute in data pages"
+                if result["nx_bit"]
+                else "❌ DISABLED - Buffer overflows can inject shellcode!"
+            )
+        except:
+            result["status"] = "Cannot determine NX status"
+    
+    return result
+
+
+def analyze_process_memory(pid: int = None) -> dict:
+    """Analyze memory layout of a process."""
+    if pid is None:
+        pid = os.getpid()
+
+    result = {"pid": pid, "segments": []}
+
+    if platform.system() == "Linux":
+        try:
+            with open(f"/proc/{pid}/maps") as f:
+                maps = f.readlines()
+
+            for line in maps
+                parts = line.split()
+                if len(parts) >= 5:
+                    addr_range = parts[0]
+                    perms = parts[1]
+Flag dangerous permissions
+                    danger = "wx" in perms  # Writable AND executable = dangerous
+                    
+                    result["segments"].append({
+                        "address": addr_range,
+                        "permissions": perms,
+                        "dangerous": danger,
+                        "note": "⚠️ RWX segment detected!" if danger else ""
+                    })
+        except PermissionError:
+            result["error"] = "Need elevated privileges to read process maps"
+        except FileNotFoundError:
+            result["error"] = f"Process {pid} not found"
+
+    return result
+
+
+def main():
+    print("=" * 65)
+    print("🔵 Blue Team Bible — CPU & Architecture Security Analyzer")
+    print("=" * 65)
+
+CPU Info
+    print("\n📌 CPU Architecture Analysis:")
+    cpu_info = get_cpu_info()
+    for key, value in cpu_info.items():
+        if key != "flags":
+            print(f"   {key:20s}: {value}")
+    
+    if "security_flags" in cpu_info:
+        print(f"\n   Security Mitigations Active:")
+        for flag in cpu_info["security_flags"]:
+            print(f"   ✅ {flag.upper()}")
+
+ASLR Status
+    print("\n📌 ASLR (Address Space Layout Randomization):")
+    aslr = check_aslr()
+    for key, value in aslr.items():
+        print(f"   {key:10s}: {value}")
+
+NX/DEP Status
+    print("\n📌 NX/DEP (No-Execute Protection):")
+    nx = check_nx_dep()
+    for key, value in nx.items():
+        print(f"   {key:10s}: {value}")
+
+Process Memory Layout
+    print("\n📌 Current Process Memory Map (first 5 segments):")
+    mem = analyze_process_memory()
+    for seg in mem.get("segments", [])[:5]:
+        flag = " ⚠️" if seg["dangerous"] else ""
+        print(f"   {seg['address']}  {seg['permissions']}{flag}")
+
+    print("\n✅ Architecture analysis complete.")
+
+
+if name == "main":
+    main()
+
+Chapter 3: Memory Management — Where Exploits Live
+
+3.1 The Stack — A Defender's Deep Dive
+
+Stack Frame Anatomy (when function is called):
+┌──────────────────────────────────────────┐ ← High Address
+│          Previous Stack Frames           │
+├──────────────────────────────────────────┤
+│         RETURN ADDRESS           ←──┐   │ ← WHERE EXPLOITS AIM
+│         (8 bytes on x86-64)          │   │   Overwriting this = code execution
+├──────────────────────────────────────┤   │
+│          Saved RBP                   │   │ ← Base of previous frame
+├──────────────────────────────────────┤   │
+│         Local Variables              │   │
+│  [char buffer[10]]                   │   │
+│  ←buffer starts here                 │   │
+│  ↑ attacker writes 100 bytes →       │   │
+│  [extra bytes overflow ──────────────┼───┘
+├──────────────────────────────────────┤
+│         Function Arguments           │
+└──────────────────────────────────────┘ ← RSP (Stack Pointer)
+
+3.2 Memory Forensics — Catching Fileless Malware
+
+#!/usr/bin/env python3
+"""
+Blue Team Bible — Volume 1, Chapter 3
+Memory Forensics & Process Analyzer
+Save as: BlueTeamBible/Vol1/labs/memory_forensics.py
+"""
+
+import psutil
+import os
+import subprocess
+import platform
+from datetime import datetime
+
+
+class MemoryForensicsAnalyzer:
+    """
+    Analyze process memory for signs of compromise.
+    SOC Use: Detect fileless malware, process hollowing, injection.
+    """
+
+Known legitimate parent-child relationships
+    LEGITIMATE_PARENTS = {
+        "chrome.exe": ["explorer.exe", "chrome.exe"],
+        "powershell.exe": ["explorer.exe", "cmd.exe", "services.exe"],
+        "cmd.exe": ["explorer.exe", "services.exe", "svchost.exe"],
+        "svchost.exe": ["services.exe"],
+    }
+
+Suspicious processes that warrant investigation
+    HIGH_RISK_PROCESSES = [
+        "nc", "ncat", "netcat", "socat",
+        "mimikatz", "procdump",
+        "mshta", "wscript", "cscript",
+        "regsvr32", "certutil", "bitsadmin"
+    ]
+
+    def get_all_processes(self) -> list:
+        """Get comprehensive process list with security metadata."""
+        processes = []
+        
+        for proc in psutil.process_iter([
+            'pid', 'name', 'username', 'exe', 'cmdline',
+            'create_time', 'status', 'ppid', 'connections'
+        ]):
+            try:
+                pinfo = proc.info
+                pinfo['create_time_readable'] = datetime.fromtimestamp(
+                    pinfo['create_time']
+                ).strftime('%Y-%m-%d %H:%M:%S')
+Memory usage
+                mem = proc.memory_info()
+                pinfo['rss_mb'] = round(mem.rss / 1024 / 1024, 2)
+                pinfo['vms_mb'] = round(mem.vms / 1024 / 1024, 2)
+                
+                processes.append(pinfo)
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                pass
+        
+        return processes
+
+    def detect_suspicious_processes(self) -> list:
+        """
+        Hunt for suspicious process indicators.
+        
+        Detection techniques:
+        1. High-risk process names
+        2. Processes with no executable on disk (fileless malware)
+        3. Unusual parent-child relationships
+        4. Processes with unexpected network connections
+        """
+        alerts = []
+        processes = self.get_all_processes()
+        
+        for proc in processes:
+            name = (proc.get('name') or '').lower()
+            exe = proc.get('exe') or ''
+Check 1: High-risk process names
+            for risk_proc in self.HIGH_RISK_PROCESSES:
+                if risk_proc in name:
+                    alerts.append({
+                        "severity": "HIGH",
+                        "pid": proc['pid'],
+                        "name": proc['name'],
+                        "detection": f"High-risk process: {risk_proc}",
+                        "cmdline": ' '.join(proc.get('cmdline') or []),
+                        "action": "Investigate immediately"
+                    })
+
+Check 2: Process executable doesn't exist on disk (fileless)
+            if exe and not os.path.exists(exe):
+                alerts.append({
+                    "severity": "CRITICAL",
+                    "pid": proc['pid'],
+                    "name": proc['name'],
+                    "detection": f"Executable not found on disk: {exe}",
+                    "action": "Possible fileless malware — dump memory!"
+                })
+
+Check 3: Unusual VMS/RSS ratio (memory anomaly)
+            rss = proc.get('rss_mb', 0)
+            vms = proc.get('vms_mb', 0)
+            if rss > 0 and vms > rss * 20:  # VMS 20x larger than RSS
+                alerts.append({
+                    "severity": "MEDIUM",
+                    "pid": proc['pid'],
+                    "name": proc['name'],
+                    "detection": f"Memory anomaly: RSS={rss}MB, VMS={vms}MB",
+                    "action": "Investigate for hollow process or pending payload"
+                })
+
+        return alerts
+
+    def list_listening_ports_with_processes(self) -> list:
+        """
+        Map listening ports to processes.
+        SOC Use: Find backdoors, C2 beaconing.
+        """
+        listeners = []
+Known malware ports
+        suspicious_ports = {
+            4444: "Metasploit default",
+            1337: "Common backdoor",
+            31337: "Elite backdoor",
+            8888: "Jupyter/web shell",
+            9001: "Tor relay",
+            9050: "Tor SOCKS",
+        }
+        
+        for conn in psutil.net_connections(kind='inet'):
+            if conn.status == 'LISTEN' and conn.laddr:
+                port = conn.laddr.port
+                try:
+                    proc = psutil.Process(conn.pid) if conn.pid else None
+                    proc_name = proc.name() if proc else "Unknown"
+                except:
+                    proc_name = "Unknown"
+                
+                entry = {
+                    "port": port,
+                    "address": conn.laddr.ip,
+                    "pid": conn.pid,
+                    "process": proc_name,
+                    "suspicious": port in suspicious_ports,
+                    "note": suspicious_ports.get(port, "")
+                }
+                listeners.append(entry)
+        
+        return listeners
+
+
+def main():
+    analyzer = MemoryForensicsAnalyzer()
+    
+    print("=" * 65)
+    print("🔵 Blue Team Bible — Memory Forensics Analyzer")
+    print("=" * 65)
+
+Suspicious process detection
+    print("\n📌 Suspicious Process Hunt:")
+    alerts = analyzer.detect_suspicious_processes()
+    if alerts:
+        for alert in alerts:
+            print(f"\n   🚨 [{alert['severity']}] PID {alert['pid']}: {alert['name']}")
+            print(f"      Detection: {alert['detection']}")
+            print(f"      Action: {alert['action']}")
+    else:
+        print("   ✅ No immediately suspicious processes detected")
+
+Listening ports
+    print("\n📌 Listening Port Analysis:")
+    listeners = analyzer.list_listening_ports_with_processes()
+    for listener in sorted(listeners, key=lambda x: x['port']):
+        flag = " ⚠️ SUSPICIOUS" if listener['suspicious'] else ""
+        print(f"   Port {listener['port']:5d} | {listener['process']:20s}{flag}")
+        if listener['suspicious']:
+            print(f"           ↳ Note: {listener['note']}")
+
+
+if name == "main":
+    main()
+
+📗 VOLUME 2 — Networking Basics
+"Every attack travels through the network. Know the road, catch the attacker."
+
+Chapter 1: The OSI Model — A SOC Analyst's Attack Map
+
+OSI Model vs TCP/IP Model vs Where Attacks Live:
+
+OSI Layer    │ Name           │ Protocol Examples │ Attack Examples
+─────────────┼────────────────┼───────────────────┼──────────────────────────
+7 Application│ Application    │ HTTP,DNS,SMTP,SSH  │ SQLi, XSS, CSRF, Phishing
+6 Presentation│ Presentation  │ TLS/SSL, JPEG     │ SSL Strip, BEAST, POODLE
+5 Session    │ Session        │ NetBIOS, RPC      │ Session hijacking
+4 Transport  │ Transport      │ TCP, UDP          │ SYN flood, port scanning
+3 Network    │ Network        │ IP, ICMP, ARP     │ IP spoofing, ICMP tunneling
+2 Data Link  │ Data Link      │ Ethernet, MAC     │ ARP spoofing, MAC flooding
+1 Physical   │ Physical       │ Ethernet cable    │ Wire tapping, TEMPEST
+
+SOC Analyst Rule: Every alert maps to an OSI layer!
+
+Chapter 2: TCP/IP Deep Dive
+
+2.1 TCP Three-Way Handshake — The Foundation of All Connections
+
+Client                    Server
+  │                          │
+  │──── SYN (seq=100) ──────►│  Client: "I want to connect, my seq# is 100"
+  │                          │
+  │◄─── SYN-ACK (seq=300,  ──│  Server: "OK, my seq# is 300, I got your 100"
+  │          ack=101)         │          ack = client_seq + 1
+  │                          │
+  │──── ACK (ack=301) ──────►│  Client: "Got it! ack = server_seq + 1"
+  │                          │
+  │════════ DATA ════════════│  Connection established!
+
+ATTACK: SYN Flood
+  Attacker sends thousands of SYN packets with SPOOFED source IPs
+  Server allocates memory for each half-open connection (SYN-RECEIVED state)
+  Server's SYN backlog fills up → Legitimate connections REFUSED
+  
+DEFENSE: SYN Cookies
+  Server encodes connection state IN the sequence number
+  No need to store state until ACK is received
+  Immune to SYN flood attacks
+
+💻 Lab 2.1 — Complete Network Security Analyzer
+
+#!/usr/bin/env python3
+"""
+Blue Team Bible — Volume 2
+Complete Network Security Analyzer
+Save as: BlueTeamBible/Vol2/labs/network_analyzer.py
+"""
+
+import socket
+import struct
+import subprocess
+import platform
+import psutil
+import re
+import math
+from datetime import datetime
+
+
+class NetworkSecurityAnalyzer:
+    """Comprehensive network security analysis for SOC work."""
+
+═══════════════════════════════════════════════
+SECTION 1: MAC ADDRESS ANALYSIS
+═══════════════════════════════════════════════
+
+    def analyze_mac(self, mac: str) -> dict:
+        """
+        Deep MAC address analysis.
+        SOC Use: Detect MAC spoofing, identify vendors, rogue devices.
+        """
+Normalize MAC format
+        mac_clean = mac.upper().replace(':', '').replace('-', '').replace('.', '')
+        
+        if len(mac_clean) != 12:
+            return {"error": "Invalid MAC address"}
+
+        first_byte = int(mac_clean[:2], 16)
+        
+        return {
+            "mac": mac,
+            "normalized": ':'.join([mac_clean[i:i+2] for i in range(0, 12, 2)]),
+            "oui": mac_clean[:6],
+            "nic_specific": mac_clean[6:],
+            "is_multicast": bool(first_byte & 0x01),
+            "is_locally_administered": bool(first_byte & 0x02),
+            "is_broadcast": mac_clean == "FFFFFFFFFFFF",
+            "spoofing_alert": bool(first_byte & 0x02),
+            "security_note": (
+                "⚠️ SPOOFING SUSPECTED: Locally administered bit set!"
+                if first_byte & 0x02
+                else "✅ Globally unique MAC (manufacturer assigned)"
+            )
+        }
+
+═══════════════════════════════════════════════
+SECTION 2: SUBNET CALCULATOR
+═══════════════════════════════════════════════
+
+    def subnet_calc(self, ip_cidr: str) -> dict:
+        """
+        Complete subnet calculator.
+        SOC Use: Network segmentation planning, firewall rules, scope definition.
+        """
+        try:
+            ip, prefix = ip_cidr.split('/')
+            prefix = int(prefix)
+Convert IP to integer
+            ip_int = struct.unpack("!I", socket.inet_aton(ip))[0]
+Calculate mask
+            mask_int = (0xFFFFFFFF = 28 else
+                    "Large subnet — ensure proper segmentation!"
+                ]
+            }
+        except Exception as e:
+            return {"error": str(e)}
+
+═══════════════════════════════════════════════
+SECTION 3: DNS SECURITY ANALYSIS
+═══════════════════════════════════════════════
+
+    def analyze_dns_security(self, domain: str) -> dict:
+        """
+        DNS security analysis including DGA detection.
+        SOC Use: Detect DNS tunneling, DGA domains, C2 communication.
+        """
+        result = {"domain": domain, "alerts": [], "intel": {}}
+Calculate Shannon entropy (high entropy = possible DGA)
+        def shannon_entropy(s: str) -> float:
+            freq = {}
+            for c in s:
+                freq[c] = freq.get(c, 0) + 1
+            entropy = 0.0
+            for count in freq.values():
+                p = count / len(s)
+                if p > 0:
+                    entropy -= p * math.log2(p)
+            return entropy
+
+        domain_parts = domain.split('.')
+        subdomain = domain_parts[0] if len(domain_parts) > 2 else ''
+        tld = '.' + domain_parts[-1]
+        second_level = domain_parts[-2] if len(domain_parts) >= 2 else domain
+
+Entropy analysis
+        entropy = shannon_entropy(second_level)
+        result"intel" = round(entropy, 3)
+        result"intel" = len(second_level)
+        
+        if entropy > 3.5:
+            result["alerts"].append({
+                "type": "HIGH_ENTROPY",
+                "severity": "HIGH",
+                "detail": f"Shannon entropy {entropy:.2f} > 3.5 threshold",
+                "action": "Possible DGA domain — check threat intel feeds"
+            })
+Suspicious TLDs
+        suspicious_tlds = ['.xyz', '.tk', '.pw', '.cc', '.top', '.ml', '.ga']
+        if tld in suspicious_tlds:
+            result["alerts"].append({
+                "type": "SUSPICIOUS_TLD",
+                "severity": "MEDIUM",
+                "detail": f"Suspicious TLD: {tld}",
+                "action": "Verify domain legitimacy"
+            })
+DNS tunneling indicators (very long subdomain)
+        if len(subdomain) > 40:
+            result["alerts"].append({
+                "type": "DNS_TUNNELING",
+                "severity": "CRITICAL",
+                "detail": f"Suspicious subdomain length: {len(subdomain)} chars",
+                "action": "Inspect DNS payload size — possible C2 channel!"
+            })
+DNS resolution
+        try:
+            ip = socket.gethostbyname(domain)
+            result"intel" = ip
+        except:
+            result"intel" = "FAILED TO RESOLVE"
+            result["alerts"].append({
+                "type": "DNS_FAILURE",
+                "severity": "LOW",
+                "detail": "Domain does not resolve",
+                "action": "May be sinkholed or inactive C2"
+            })
+        
+        return result
+
+═══════════════════════════════════════════════
+SECTION 4: ACTIVE CONNECTIONS AUDIT
+═══════════════════════════════════════════════
+
+    def audit_connections(self) -> list:
+        """
+        Audit all active TCP connections.
+        SOC Use: Detect C2 beaconing, unauthorized connections, backdoors.
+        """
+High-risk ports associated with malware/tools
+        high_risk_ports = {
+            4444: "Metasploit/MSFvenom default",
+            1337: "Common backdoor port",
+            31337: "Elite backdoor",
+            8080: "Possible web shell/proxy",
+            9001: "Tor relay default",
+            9050: "Tor SOCKS proxy",
+            6667: "IRC (possible botnet C2)",
+            6666: "IRC alternative",
+            1234: "Common test/malware port",
+        }
+        
+        alerts = []
+        
+        for conn in psutil.net_connections(kind='tcp'):
+            if conn.status == 'ESTABLISHED' and conn.raddr:
+                remote_port = conn.raddr.port
+                remote_ip = conn.raddr.ip
+                
+                if remote_port in high_risk_ports:
+                    try:
+                        proc = psutil.Process(conn.pid)
+                        proc_name = proc.name()
+                    except:
+                        proc_name = "Unknown"
+                    
+                    alerts.append({
+                        "severity": "HIGH",
+                        "local": f"{conn.laddr.ip}:{conn.laddr.port}",
+                        "remote": f"{remote_ip}:{remote_port}",
+                        "process": proc_name,
+                        "pid": conn.pid,
+                        "risk": high_risk_ports[remote_port],
+                        "action": f"Investigate {proc_name} connecting to {remote_ip}:{remote_port}"
+                    })
+        
+        return alerts
+
+
+def main():
+    analyzer = NetworkSecurityAnalyzer()
+    
+    print("=" * 65)
+    print("🔵 Blue Team Bible — Network Security Analyzer")
+    print("=" * 65)
+MAC Analysis
+    print("\n📌 MAC Address Security Analysis:")
+    test_macs = ["00:50:56:ab:cd:ef", "02:00:00:00:00:01", "FF:FF:FF:FF:FF:FF"]
+    for mac in test_macs:
+        result = analyzer.analyze_mac(mac)
+        print(f"   {mac}: {result['security_note']}")
+Subnet Calculator
+    print("\n📌 Subnet Security Analysis:")
+    for network in ["192.168.1.0/24", "10.0.0.0/8", "172.16.0.0/30"]:
+        result = analyzer.subnet_calc(network)
+        if "error" not in result:
+            print(f"   {network}: {result['host_count']} hosts | "
+                  f"Range: {result['first_host']} - {result['last_host']}")
+DNS Analysis
+    print("\n📌 DNS Security Analysis:")
+    test_domains = ["google.com", "ahdkjfhakjshdfkajshdf.xyz", "normal-site.com"]
+    for domain in test_domains:
+        result = analyzer.analyze_dns_security(domain)
+        if result["alerts"]:
+            for alert in result["alerts"]:
+                print(f"   🚨 [{alert['severity']}] {domain}: {alert['type']}")
+        else:
+            print(f"   ✅ {domain}: No anomalies detected")
+Active connections
+    print("\n📌 Active Connection Security Audit:")
+    alerts = analyzer.audit_connections()
+    if alerts:
+        for alert in alerts:
+            print(f"   🚨 {alert['remote']} via {alert['process']}: {alert['risk']}")
+    else:
+        print("   ✅ No suspicious active connections detected")
+
+
+if name == "main":
+    main()
+
+📙 VOLUME 3 — Linux & Terminal
+"Linux is the home of cybersecurity. Master the terminal, master your domain."
+
+Chapter 1: Linux Architecture for Defenders
+
+1.1 The Kernel — The Absolute Authority
+
+Linux Architecture (Defender's View):
+
+User Space (Ring 3)
+┌─────────────────────────────────────────────────────┐
+│  User Applications (bash, python, sshd, nginx...)   │
+│  C Library (glibc) — wraps system calls             │
+└────────────────────────┬────────────────────────────┘
+                         │  System Call Interface
+                         │  (The "controlled border crossing")
+                         │
+Kernel Space (Ring 0)    ▼
+┌─────────────────────────────────────────────────────┐
+│  ┌───────────────┐  ┌────────────────┐              │
+│  │ Process Mgmt  │  │  Memory Mgmt   │              │
+│  └───────────────┘  └────────────────┘              │
+│  ┌───────────────┐  ┌────────────────┐              │
+│  │ File Systems  │  │ Network Stack  │              │
+│  └───────────────┘  └────────────────┘              │
+│  ┌───────────────┐  ┌────────────────┐              │
+│  │Device Drivers │  │ Security (SEL) │              │
+│  └───────────────┘  └────────────────┘              │
+└──────────────────────────────────────┬──────────────┘
+                                       │
+Hardware Layer                         ▼
+┌─────────────────────────────────────────────────────┐
+│   CPU  │  RAM  │  Disk  │  Network Card  │  etc...  │
+└─────────────────────────────────────────────────────┘
+
+💻 Lab 3.1 — Complete Linux SOC Hardening Toolkit
+
+#!/bin/bash
+============================================================
+Blue Team Master Bible — Volume 3
+Complete Linux SOC Hardening & Audit Toolkit
+Save as: BlueTeamBible/Vol3/labs/linux_soc_toolkit.sh
+Run as: sudo bash linux_soc_toolkit.sh
+============================================================
+
+Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+CYAN='\033[0;36m'
+NC='\033[0m'
+
+REPORT_FILE="/tmp/soc_audit_$(date +%Y%m%d_%H%M%S).txt"
+
+log() { echo -e "$1" | tee -a "$REPORT_FILE"; }
+header() { log "\n${BLUE}═══════════════════════════════════════════════════${NC}"; log "${BLUE}  $1${NC}"; log "${BLUE}═══════════════════════════════════════════════════${NC}"; }
+ok()   { log "${GREEN}  ✅ $1${NC}"; }
+warn() { log "${YELLOW}  ⚠️  $1${NC}"; }
+crit() { log "${RED}  🚨 $1${NC}"; }
+info() { log "${CYAN}  ℹ️  $1${NC}"; }
+
+────────────────────────────────────────────────────────────
+MODULE 1: System Information
+────────────────────────────────────────────────────────────
+module_system_info() {
+    header "MODULE 1: System Reconnaissance"
+    
+    info "Hostname:    $(hostname)"
+    info "OS:          $(cat /etc/os-release 2>/dev/null | grep PRETTY_NAME | cut -d= -f2 | tr -d '\"')"
+    info "Kernel:      $(uname -r)"
+    info "Uptime:      $(uptime -p 2>/dev/null || uptime)"
+    info "Date (UTC):  $(date -u)"
+    info "Last boot:   $(who -b 2>/dev/null | awk '{print $3, $4}')"
+Check if system is fully patched (heuristic)
+    if command -v apt &>/dev/null; then
+        UPDATES=$(apt list --upgradable 2>/dev/null | grep -c upgradable 2>/dev/null || echo "unknown")
+        if [[ "$UPDATES" != "0" && "$UPDATES" != "unknown" ]]; then
+            warn "Pending package updates: $UPDATES — Apply patches!"
+        else
+            ok "System appears up-to-date"
+        fi
+    fi
+}
+
+────────────────────────────────────────────────────────────
+MODULE 2: User Account Security Audit
+────────────────────────────────────────────────────────────
+module_user_audit() {
+    header "MODULE 2: User Account Security"
+Check for UID 0 accounts other than root
+    log "\n  [+] UID 0 Accounts (should be ONLY root):"
+    uid0=$(awk -F: '($3==0){print $1}' /etc/passwd)
+    if [[ "$uid0" == "root" ]]; then
+        ok "Only root has UID 0"
+    else
+        for user in $uid0; do
+            if [[ "$user" != "root" ]]; then
+                crit "UNAUTHORIZED UID 0 USER: $user — Backdoor suspected!"
+            fi
+        done
+    fi
+Check for empty passwords
+    log "\n  [+] Accounts with Empty Passwords:"
+    empty_pass=$(awk -F: '($2==""){print $1}' /etc/shadow 2>/dev/null)
+    if [[ -z "$empty_pass" ]]; then
+        ok "No empty password accounts"
+    else
+        crit "Empty password accounts: $empty_pass"
+    fi
+Check sudo configuration
+    log "\n  [+] Sudo Privileges (users/groups with sudo):"
+    if grep -r "NOPASSWD" /etc/sudoers /etc/sudoers.d/ 2>/dev/null | grep -v "^#"; then
+        warn "NOPASSWD sudo entries found — review above"
+    else
+        ok "No NOPASSWD sudo entries"
+    fi
+Recently created users (last 7 days)
+    log "\n  [+] Recently Created Users (last 7 days):"
+    recent=$(find /home -maxdepth 1 -type d -newer /etc/passwd -mtime -7 2>/dev/null)
+    if [[ -z "$recent" ]]; then
+        ok "No suspicious recently created home directories"
+    else
+        warn "Recently created directories: $recent"
+    fi
+Currently logged in users
+    log "\n  [+] Currently Logged-in Users:"
+    who | while read line; do info "  $line"; done
+Last logins
+    log "\n  [+] Recent Login History:"
+    last | head -10 | while read line; do info "  $line"; done
+}
+
+────────────────────────────────────────────────────────────
+MODULE 3: File System Security
+────────────────────────────────────────────────────────────
+module_filesystem_audit() {
+    header "MODULE 3: File System Security"
+SUID/SGID files (potential privilege escalation)
+    log "\n  [+] SUID Files (can run as owner):"
+    while IFS= read -r file; do
+        warn "SUID: $file"
+    done /dev/null | head -20)
+World-writable files in sensitive locations
+    log "\n  [+] World-Writable Files in /etc, /bin, /usr/bin:"
+    world_writable=$(find /etc /bin /usr/bin -perm -002 -type f 2>/dev/null)
+    if [[ -z "$world_writable" ]]; then
+        ok "No world-writable files in sensitive locations"
+    else
+        crit "World-writable files found:"
+        echo "$world_writable" | while read f; do crit "  $f"; done
+    fi
+Hidden files in home directories
+    log "\n  [+] Suspicious Hidden Files in /home:"
+    find /home -maxdepth 3 -name ".*" -type f 2>/dev/null \
+        | grep -v ".bash_history\|.bashrc\|.profile\|.bash_logout\|.ssh" \
+        | head -10 \
+        | while read f; do warn "Hidden file: $f"; done
+Cron jobs across all users
+    log "\n  [+] Cron Jobs (all users):"
+    crontab -l 2>/dev/null | while read line; do info "root: $line"; done
+    ls /etc/cron.* /var/spool/cron/crontabs/ 2>/dev/null | while read f; do
+        info "Cron file: $f"
+    done
+}
+
+────────────────────────────────────────────────────────────
+MODULE 4: Network Security
+────────────────────────────────────────────────────────────
+module_network_audit() {
+    header "MODULE 4: Network Security"
+Listening services
+    log "\n  [+] Listening Services:"
+    ss -tlnp 2>/dev/null || netstat -tlnp 2>/dev/null
+Established connections to external IPs
+    log "\n  [+] External Established Connections:"
+    ss -tnp state established 2>/dev/null | grep -v "127.0.0.1\|::1" | head -20
+Firewall status
+    log "\n  [+] Firewall Status:"
+    if command -v ufw &>/dev/null; then
+        ufw_status=$(ufw status 2>/dev/null)
+        if echo "$ufw_status" | grep -q "active"; then
+            ok "UFW firewall is ACTIVE"
+            ufw status verbose 2>/dev/null | grep "Default\|ALLOW\|DENY" | while read line; do
+                info "  $line"
+            done
+        else
+            crit "UFW firewall is INACTIVE!"
+        fi
+    elif command -v iptables &>/dev/null; then
+        iptables_rules=$(iptables -L -n 2>/dev/null | wc -l)
+        if [[ "$iptables_rules" -gt 8 ]]; then
+            ok "iptables has $iptables_rules rule lines"
+        else
+            warn "iptables may have minimal rules configured"
+        fi
+    fi
+SSH configuration audit
+    log "\n  [+] SSH Configuration Security Check:"
+    SSH_CONFIG="/etc/ssh/sshd_config"
+    if [[ -f "$SSH_CONFIG" ]]; then
+Check root login
+        if grep -q "^PermitRootLogin no" "$SSH_CONFIG"; then
+            ok "Root login via SSH is DISABLED"
+        else
+            warn "Root login via SSH may be enabled — set PermitRootLogin no"
+        fi
+Check password auth
+        if grep -q "^PasswordAuthentication no" "$SSH_CONFIG"; then
+            ok "Password authentication DISABLED (key-only)"
+        else
+            warn "Password authentication may be enabled"
+        fi
+Check empty passwords
+        if grep -q "^PermitEmptyPasswords no" "$SSH_CONFIG"; then
+            ok "Empty passwords DENIED"
+        else
+            warn "Empty passwords may be permitted!"
+        fi
+    fi
+}
+
+────────────────────────────────────────────────────────────
+MODULE 5: Process Security
+────────────────────────────────────────────────────────────
+module_process_audit() {
+    header "MODULE 5: Process Security Analysis"
+    
+    log "\n  [+] Processes Running as Root:"
+    ps aux 2>/dev/null | grep "^root" | grep -v "\[" | awk '{print $1, $2, $11}' \
+        | head -15 | while read user pid cmd; do
+        info "  PID $pid: $cmd"
+    done
+Processes with no associated binary (deleted file while running = fileless)
+    log "\n  [+] Processes with Deleted Executables (Fileless Malware Indicator):"
+    deleted_procs=$(ls -la /proc/*/exe 2>/dev/null | grep "(deleted)" | awk '{print $NF}')
+    if [[ -z "$deleted_procs" ]]; then
+        ok "No processes running from deleted executables"
+    else
+        crit "Processes running from deleted files:"
+        echo "$deleted_procs" | while read proc; do crit "  $proc"; done
+    fi
+}
+
+────────────────────────────────────────────────────────────
+MODULE 6: Log Analysis
+────────────────────────────────────────────────────────────
+module_log_analysis() {
+    header "MODULE 6: Security Log Analysis"
+    
+    AUTH_LOG=""
+    [[ -f /var/log/auth.log ]] && AUTH_LOG="/var/log/auth.log"
+    [[ -f /var/log/secure ]] && AUTH_LOG="/var/log/secure"
+    
+    if [[ -n "$AUTH_LOG" ]]; then
+Failed logins in last 24h
+        log "\n  [+] Failed SSH Login Attempts (Top IPs):"
+        grep "Failed password" "$AUTH_LOG" 2>/dev/null \
+            | grep -oE "from [0-9.]+" \
+            | sort | uniq -c | sort -rn | head -10 \
+            | while read count ip; do
+            ip_addr=$(echo $ip | cut -d' ' -f2)
+            if [[ $count -gt 20 ]]; then
+                crit "$count attempts from $ip_addr — POSSIBLE BRUTE FORCE!"
+            else
+                warn "$count attempts from $ip_addr"
+            fi
+        done
+Successful logins
+        log "\n  [+] Successful SSH Logins (recent):"
+        grep "Accepted" "$AUTH_LOG" 2>/dev/null | tail -10 | while read line; do
+            info "$line"
+        done
+Root login attempts
+        log "\n  [+] Root Login Events:"
+        root_logins=$(grep "session opened for user root" "$AUTH_LOG" 2>/dev/null)
+        if [[ -z "$root_logins" ]]; then
+            ok "No direct root login sessions found"
+        else
+            warn "Root login sessions detected:"
+            echo "$root_logins" | tail -5 | while read line; do crit "  $line"; done
+        fi
+    else
+        warn "Auth log not found — check journalctl"
+    fi
+}
+
+────────────────────────────────────────────────────────────
+MODULE 7: Kernel & Boot Security
+────────────────────────────────────────────────────────────
+module_kernel_security() {
+    header "MODULE 7: Kernel & Boot Security"
+Kernel version (check for known-vulnerable versions)
+    info "Kernel: $(uname -r)"
+Loaded kernel modules
+    log "\n  [+] Recently Loaded Kernel Modules:"
+    lsmod 2>/dev/null | head -15 | while read line; do info "  $line"; done
+ASLR
+    aslr=$(cat /proc/sys/kernel/randomize_va_space 2>/dev/null)
+    case "$aslr" in
+        2) ok "ASLR: Full randomization (value=2) ✅" ;;
+        1) warn "ASLR: Partial randomization (value=1)" ;;
+        0) crit "ASLR: DISABLED (value=0) — High risk!" ;;
+        *) warn "ASLR: Unknown status" ;;
+    esac
+Secure Boot
+    if [ -d /sys/firmware/efi ]; then
+        ok "UEFI firmware detected (modern)"
+        if command -v mokutil &>/dev/null; then
+            sb_state=$(mokutil --sb-state 2>/dev/null)
+            info "Secure Boot: $sb_state"
+        fi
+    else
+        warn "Legacy BIOS detected — No Secure Boot support"
+    fi
+Key kernel security parameters
+    log "\n  [+] Key Security sysctl Parameters:"
+    declare -A sysctl_checks=(
+        ["kernel.dmesg_restrict"]="Restrict dmesg access (should be 1)"
+        ["kernel.kptr_restrict"]="Restrict kernel pointer (should be 2)"
+        ["net.ipv4.conf.all.accept_redirects"]="ICMP redirects (should be 0)"
+        ["net.ipv4.conf.all.rp_filter"]="Reverse path filter (should be 1)"
+        ["net.ipv4.tcp_syncookies"]="SYN cookies (should be 1)"
+        ["net.ipv4.conf.all.log_martians"]="Log martian packets (should be 1)"
+    )
+    
+    for param in "${!sysctl_checks[@]}"; do
+        value=$(sysctl -n "$param" 2>/dev/null || echo "N/A")
+        info "  $param = $value  (${sysctl_checks[$param]})"
+    done
+}
+
+────────────────────────────────────────────────────────────
+MAIN MENU & REPORT GENERATION
+────────────────────────────────────────────────────────────
+generate_report() {
+    log "\n${GREEN}═══════════════════════════════════════════════════${NC}"
+    log "${GREEN}  AUDIT COMPLETE — Report saved to: $REPORT_FILE${NC}"
+    log "${GREEN}═══════════════════════════════════════════════════${NC}"
+    
+    CRITS=$(grep -c "🚨" "$REPORT_FILE" 2>/dev/null || echo 0)
+    WARNS=$(grep -c "⚠️" "$REPORT_FILE" 2>/dev/null || echo 0)
+    
+    if [[ $CRITS -gt 0 ]]; then
+        crit "CRITICAL findings: $CRITS — Immediate action required!"
+    fi
+    if [[ $WARNS -gt 0 ]]; then
+        warn "Warning findings: $WARNS — Review recommended"
+    fi
+}
+
+Run all modules
+echo -e "${BLUE}"
+echo "  ██████╗ ██╗     ██╗   ██╗███████╗"
+echo "  ██╔══██╗██║     ██║   ██║██╔════╝"
+echo "  ██████╔╝██║     ██║   ██║█████╗"
+echo "  ██╔══██╗██║     ██║   ██║██╔══╝"
+echo "  ██████╔╝███████╗╚██████╔╝███████╗"
+echo "  ╚═════╝ ╚══════╝ ╚═════╝ ╚══════╝"
+echo -e "${NC}"
+echo -e "${CYAN}  Blue Team Master Bible — Linux SOC Toolkit${NC}"
+echo -e "${CYAN}  $(date)${NC}"
+
+module_system_info
+module_user_audit
+module_filesystem_audit
+module_network_audit
+module_process_audit
+module_log_analysis
+module_kernel_security
+generate_report
+
+📕 VOLUME 4 — Security Fundamentals
+"The CIA Triad is not a suggestion. It's the constitution of security."
+
+Chapter 1: CIA Triad — The Three Pillars
+
+┌────────────────────────────────────────────────────────┐
+│                    CIA TRIAD                           │
+│                                                        │
+│         ╔══════════════════╗                           │
+│         ║  CONFIDENTIALITY ║ ← "Only authorized eyes" │
+│         ╚════════╤═════════╝                           │
+│                  │ Violated by: Sniffing, Data Leaks   │
+│                  │ Protect by: Encryption, ACLs        │
+│         ╔════════╧═════════╗                           │
+│         ║    INTEGRITY     ║ ← "Data unchanged"        │
+│         ╚════════╤═════════╝                           │
+│                  │ Violated by: MITM, Tampering        │
+│                  │ Protect by: Hashing, Digital Sigs   │
+│         ╔════════╧═════════╗                           │
+│         ║   AVAILABILITY   ║ ← "Always accessible"    │
+│         ╚══════════════════╝                           │
+│                    Violated by: DDoS, Ransomware       │
+│                    Protect by: Redundancy, Backups     │
+└────────────────────────────────────────────────────────┘
+
+💻 Lab 4.1 — Cryptography & CIA Triad Toolkit
+
+#!/usr/bin/env python3
+"""
+Blue Team Bible — Volume 4
+Cryptography & Security Fundamentals Lab
+Save as: BlueTeamBible/Vol4/labs/crypto_lab.py
+"""
+
+import hashlib
+import hmac
+import secrets
+import base64
+import string
+import math
+from datetime import datetime
+
+
+class CryptoSecurityLab:
+    """
+    Complete cryptography toolkit for SOC analysts.
+    Focus: Understanding attacks and defenses, not attacking.
+    """
+
+═══════════════════════════════════════════════
+SECTION 1: HASH ANALYSIS
+═══════════════════════════════════════════════
+
+    def identify_hash_type(self, hash_string: str) -> dict:
+        """
+        Identify hash algorithm from hash characteristics.
+        SOC Use: Identify credential format in breach data.
+        """
+        h = hash_string.strip()
+        length = len(h)
+        
+        hash_map = {
+            32:  {"type": "MD5",     "security": "BROKEN",   "recommendation": "Force password reset"},
+            40:  {"type": "SHA-1",   "security": "WEAK",     "recommendation": "Migrate to SHA-256"},
+            56:  {"type": "SHA-224", "security": "ACCEPTABLE","recommendation": "Upgrade to SHA-256"},
+            64:  {"type": "SHA-256", "security": "GOOD",     "recommendation": "Acceptable for hashing"},
+            96:  {"type": "SHA-384", "security": "STRONG",   "recommendation": "Good choice"},
+            128: {"type": "SHA-512", "security": "STRONG",   "recommendation": "Excellent choice"},
+        }
+        
+        result = {"hash": h[:20] + "...", "length": length}
+Check for bcrypt
+        if h.startswith(('$2b$', '$2a$', '$2y$')):
+            result.update({
+                "type": "bcrypt",
+                "security": "EXCELLENT",
+                "recommendation": "Modern password hashing — ideal",
+                "cost_factor": h.split('$')[2] if len(h.split('$')) > 2 else "unknown"
+            })
+        elif h.startswith('$argon2'):
+            result.update({
+                "type": "Argon2",
+                "security": "EXCELLENT",
+                "recommendation": "State-of-the-art password hashing"
+            })
+        elif length in hash_map:
+            result.update(hash_map[length])
+        else:
+            result.update({"type": "Unknown", "security": "UNKNOWN"})
+        
+        return result
+
+═══════════════════════════════════════════════
+SECTION 2: SECURE PASSWORD GENERATION
+═══════════════════════════════════════════════
+
+    def generate_secure_credentials(self, length: int = 24) -> dict:
+        """
+        Generate cryptographically secure credentials.
+        SOC Use: Generate temporary passwords, tokens, keys.
+        """
+Character sets for different requirements
+        charsets = {
+            "full": string.ascii_letters + string.digits + "!@#$%^&*()-_=+[]{}|;:,.?",
+            "alphanumeric": string.ascii_letters + string.digits,
+            "hex_key": string.hexdigits[:16]
+        }
+        
+        results = {}
+        for name, charset in charsets.items():
+            password = ''.join(secrets.choice(charset) for _ in range(length))
+Calculate entropy
+            entropy = length * math.log2(len(charset))
+            
+            results[name] = {
+                "value": password,
+                "entropy_bits": round(entropy, 1),
+                "strength": (
+                    "QUANTUM-RESISTANT" if entropy > 128 else
+                    "VERY STRONG" if entropy > 80 else
+                    "STRONG" if entropy > 60 else
+                    "MODERATE"
+                )
+            }
+Also generate an API token
+        results["api_token"] = {
+            "value": secrets.token_urlsafe(32),
+            "entropy_bits": 256,
+            "strength": "CRYPTOGRAPHICALLY SECURE"
+        }
+        
+        return results
+
+═══════════════════════════════════════════════
+SECTION 3: INTEGRITY VERIFICATION
+═══════════════════════════════════════════════
+
+    def verify_file_integrity(self, filepath: str = None, content: bytes = None) -> dict:
+        """
+        Calculate cryptographic hashes for integrity verification.
+        SOC Use: Verify file hasn't been tampered with (chain of custody).
+        """
+        if filepath:
+            try:
+                with open(filepath, 'rb') as f:
+                    content = f.read()
+            except FileNotFoundError:
+                return {"error": f"File not found: {filepath}"}
+        
+        if not content:
+            content = b"Example content for integrity checking"
+        
+        result = {
+            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "size_bytes": len(content),
+            "hashes": {
+                "md5": hashlib.md5(content).hexdigest(),
+                "sha1": hashlib.sha1(content).hexdigest(),
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "sha512": hashlib.sha512(content).hexdigest(),
+            },
+            "recommendation": "Use SHA-256 or SHA-512 for chain of custody",
+            "chain_of_custody_hash": hashlib.sha256(content).hexdigest()
+        }
+        
+        return result
+
+═══════════════════════════════════════════════
+SECTION 4: HMAC — AUTHENTICATED INTEGRITY
+═══════════════════════════════════════════════
+
+    def create_hmac_signature(self, message: str, secret_key: str = None) -> dict:
+        """
+        Create HMAC signature for message authentication.
+        SOC Use: Verify that log entries haven't been tampered with.
+        
+        The difference between hash and HMAC:
+        - Hash: Anyone can verify (no secret)
+        - HMAC: Only parties with the key can verify (authenticated)
+        """
+        if not secret_key:
+            secret_key = secrets.token_hex(32)
+        
+        message_bytes = message.encode('utf-8')
+        key_bytes = secret_key.encode('utf-8')
+Create HMAC-SHA256
+        signature = hmac.new(key_bytes, message_bytes, hashlib.sha256).hexdigest()
+        
+        return {
+            "message": message,
+            "secret_key": secret_key,
+            "hmac_sha256": signature,
+            "usage": "Store key securely; use signature to verify message integrity",
+            "verification_code": f"""
+To verify:
+import hmac, hashlib
+expected = hmac.new(
+    '{secret_key}'.encode(), 
+    '{message}'.encode(), 
+    hashlib.sha256
+).hexdigest()
+assert expected == '{signature}', "INTEGRITY VIOLATION DETECTED!"
+"""
+        }
+
+═══════════════════════════════════════════════
+SECTION 5: PASSWORD STRENGTH ANALYSIS
+═══════════════════════════════════════════════
+
+    def analyze_password_strength(self, password: str) -> dict:
+        """
+        Analyze password strength from a defender's perspective.
+        SOC Use: Assess password policies, credential exposure risk.
+        """
+        score = 0
+        issues = []
+Length check
+        if len(password) >= 20:
+            score += 3
+        elif len(password) >= 15:
+            score += 2
+        elif len(password) >= 12:
+            score += 1
+        else:
+            issues.append(f"Too short ({len(password)} chars) — minimum 12 recommended")
+Character diversity
+        has_upper = any(c.isupper() for c in password)
+        has_lower = any(c.islower() for c in password)
+        has_digit = any(c.isdigit() for c in password)
+        has_special = any(c in string.punctuation for c in password)
+        
+        diversity = sum([has_upper, has_lower, has_digit, has_special])
+        score += diversity
+        
+        if not has_upper: issues.append("Add uppercase letters")
+        if not has_lower: issues.append("Add lowercase letters")
+        if not has_digit: issues.append("Add digits")
+        if not has_special: issues.append("Add special characters")
+Entropy calculation
+        charset_size = (
+            (26 if has_upper else 0) +
+            (26 if has_lower else 0) +
+            (10 if has_digit else 0) +
+            (32 if has_special else 0)
+        )
+        
+        if charset_size > 0:
+            entropy = len(password) * math.log2(charset_size)
+        else:
+            entropy = 0
+Common pattern checks
+        common_patterns = ['password', '123456', 'qwerty', 'abc123', 'admin']
+        for pattern in common_patterns:
+            if pattern in password.lower():
+                issues.append(f"Contains common pattern: '{pattern}'")
+                score -= 2
+        
+        strength_levels = {
+            range(0, 4): "VERY WEAK — Replace immediately",
+            range(4, 6): "WEAK — Improve required",
+            range(6, 8): "MODERATE — Consider strengthening",
+            range(8, 10): "STRONG — Good",
+            range(10, 100): "VERY STRONG — Excellent"
+        }
+        
+        strength = "UNKNOWN"
+        for r, label in strength_levels.items():
+            if score in r:
+                strength = label
+                break
+        
+        return {
+            "password_length": len(password),
+            "entropy_bits": round(entropy, 1),
+            "strength": strength,
+            "score": max(0, score),
+            "issues": issues,
+            "crack_time_estimate": (
+                " 50",
+        "icmp_tunneling":   "icmp.data_len > 100",
+        "cleartext_login":  "ftp.request.command == \"PASS\" or telnet",
+        "sql_in_http":      "http contains \"UNION SELECT\"",
+        "xss_attempt":      "http contains \"\"",
+        "arp_poison":       "(arp.opcode == 2) and (arp.src.proto_ipv4 != arp.dst.proto_ipv4)",
+    },
+    "malware_c2": {
+        "beaconing":        "tcp.flags == 0x002 and ip.dst != 192.168.1.1",
+        "large_upload":     "ip.len > 1400 and tcp.dstport != 443",
+        "suspicious_user_agent": "http.user_agent contains \"python\" or http.user_agent contains \"curl\"",
+        "base64_url":       "http.request.uri contains \"=\"",
+    },
+    "soc_investigations": {
+        "all_traffic_host": "ip.addr == {TARGET_IP}",
+        "outbound_only":    "ip.src == {INTERNAL_RANGE} and ip.dst != {INTERNAL_RANGE}",
+        "unusual_ports":    "tcp.dstport > 1024 and tcp.dstport != 8080 and tcp.dstport != 8443",
+        "non_http_443":     "tcp.dstport == 443 and not ssl",
+    }
+}
+
+═══════════════════════════════════════════════════════════════
+VOLATILITY 3 COMMANDS — Memory Forensics
+═══════════════════════════════════════════════════════════════
+
+VOLATILITY_COMMANDS = {
+    "info": {
+        "image_info":      "python3 vol.py -f memory.raw windows.info",
+        "os_detection":    "python3 vol.py -f memory.raw windows.info.Info",
+    },
+    "processes": {
+        "list_processes":  "python3 vol.py -f memory.raw windows.pslist",
+        "process_tree":    "python3 vol.py -f memory.raw windows.pstree",
+        "scan_for_procs":  "python3 vol.py -f memory.raw windows.psscan",
+        "injected_code":   "python3 vol.py -f memory.raw windows.malfind",
+        "proc_cmdline":    "python3 vol.py -f memory.raw windows.cmdline",
+    },
+    "network": {
+        "connections":     "python3 vol.py -f memory.raw windows.netstat",
+        "scan_net":        "python3 vol.py -f memory.raw windows.netscan",
+    },
+    "files_registry": {
+        "file_scan":       "python3 vol.py -f memory.raw windows.filescan",
+        "dump_file":       "python3 vol.py -f memory.raw windows.dumpfiles --pid {PID}",
+        "registry_hives":  "python3 vol.py -f memory.raw windows.registry.hivelist",
+    },
+    "malware": {
+        "malfind":         "python3 vol.py -f memory.raw windows.malfind",
+        "dll_list":        "python3 vol.py -f memory.raw windows.dlllist",
+        "handles":         "python3 vol.py -f memory.raw windows.handles",
+        "strings_hunt":    "strings memory.raw | grep -i 'malware\\|payload\\|reverse'",
+    }
+}
+
+═══════════════════════════════════════════════════════════════
+SIEM QUERY REFERENCE
+═══════════════════════════════════════════════════════════════
+
+SIEM_QUERIES = {
+    "elastic_kql": {
+        "failed_logins":   'event.action:"logon-failed" AND winlog.event_id:4625',
+        "new_process":     'event.category:process AND event.type:start',
+        "powershell":      'process.name:"powershell.exe" AND process.args:Encoded',
+        "lateral_movement":'winlog.event_id:4624 AND network.type:ipv4',
+        "privilege_esc":   'winlog.event_id:4672 OR winlog.event_id:4673',
+    },
+    "splunk_spl": {
+        "brute_force":     'index=windows EventCode=4625 | stats count by src_ip | where count>10',
+        "new_admin":       'index=windows EventCode=4728 | table _time, user, group',
+        "dns_tunneling":   'index=dns | eval qlen=len(query) | where qlen>50',
+        "beaconing":       'index=network | bucket _time span=1h | stats count by dest_ip | where count>100',
+    }
+}
+
+
+def print_tool_reference():
+    """Print organized tool reference for SOC analysts."""
+    print("=" * 65)
+    print("🔵 Blue Team Bible — Essential Tools Quick Reference")
+    print("=" * 65)
+    
+    print("\n📌 NMAP — Network Scanning")
+    print("   DISCOVERY:")
+    for name, cmd in NMAP_COMMANDS["discovery"].items():
+        print(f"   {name:20s}: {cmd}")
+    
+    print("\n   SERVICE DETECTION:")
+    for name, cmd in NMAP_COMMANDS["service_version"].items():
+        print(f"   {name:20s}: {cmd}")
+    
+    print("\n📌 WIRESHARK — Attack Detection Filters")
+    print("   ATTACK FILTERS:")
+    for name, flt in WIRESHARK_FILTERS["attack_detection"].items():
+        print(f"   {name:25s}: {flt}")
+    
+    print("\n📌 VOLATILITY 3 — Memory Forensics")
+    print("   KEY COMMANDS:")
+    for name, cmd in VOLATILITY_COMMANDS["malware"].items():
+        print(f"   {name:15s}: {cmd}")
+    
+    print("\n📌 ELASTIC KQL — SIEM Queries")
+    for name, query in SIEM_QUERIES["elastic_kql"].items():
+        print(f"   {name:20s}: {query}")
+
+
+if name == "main":
+    print_tool_reference()
+
+📓 VOLUME 9 — Blue Team & Defense (SOC Bible)
+
+Chapter 1: SOC Workflow Simulator
+
+#!/usr/bin/env python3
+"""
+Blue Team Bible — Volume 9
+SOC Analyst Daily Workflow Simulator
+Save as: BlueTeamBible/Vol9/labs/soc_simulator.py
+"""
+
+from datetime import datetime
+import random
+import json
+
+
+class SOCWorkflowSimulator:
+    """
+    Simulate a realistic SOC Analyst day.
+    Practice triage, escalation, and incident response.
+    """
+
+Simulated alert queue (what a real SIEM might show)
+    SIMULATED_ALERTS = [
+        {
+            "id": "ALT-001",
+            "time": "08:14:32",
+            "severity": "LOW",
+            "type": "FAILED_LOGIN",
+            "source_ip": "192.168.1.45",
+            "target": "webserver01",
+            "count": 3,
+            "mitre": "T1110 - Brute Force",
+            "details": "3 failed logins for user 'admin' from internal IP"
+        },
+        {
+            "id": "ALT-002",
+            "time": "08:16:07",
+            "severity": "CRITICAL",
+            "type": "MALWARE_BEACON",
+            "source_ip": "10.0.5.23",
+            "target": "45.33.32.156 (External)",
+            "count": 847,
+            "mitre": "T1071.001 - Application Layer Protocol: Web Protocols",
+            "details": "Workstation WS-ACCOUNTING sending 847 HTTP requests to known C2 IP"
+        },
+        {
+            "id": "ALT-003",
+            "time": "08:22:15",
+            "severity": "HIGH",
+            "type": "PRIVILEGE_ESCALATION",
+            "source_ip": "10.0.2.18",
+            "target": "DOMAIN\\\\server01",
+            "count": 1,
+            "mitre": "T1068 - Exploitation for Privilege Escalation",
+            "details": "Standard user account gained SYSTEM privileges via CVE-2021-34527"
+        },
+        {
+            "id": "ALT-004",
+            "time": "08:35:44",
+            "severity": "MEDIUM",
+            "type": "LATERAL_MOVEMENT",
+            "source_ip": "10.0.5.23",
+            "target": "10.0.5.0/24",
+            "count": 12,
+            "mitre": "T1021 - Remote Services",
+            "details": "Workstation scanning internal subnet via SMB port 445"
+        },
+        {
+            "id": "ALT-005",
+            "time": "08:41:00",
+            "severity": "CRITICAL",
+            "type": "DATA_EXFILTRATION",
+            "source_ip": "10.0.5.23",
+            "target": "mega.nz (Cloud Storage)",
+            "count": 1,
+            "mitre": "T1567.002 - Exfiltration to Cloud Storage",
+            "details": "4.7GB upload to mega.nz detected from compromised workstation"
+        }
+    ]
+
+    PLAYBOOKS = {
+        "MALWARE_BEACON": [
+            "1. ISOLATE host from network (disable NIC or VLAN)",
+            "2. PRESERVE volatile data (RAM dump with DumpIt or similar)",
+            "3. BLOCK C2 IP in firewall immediately",
+            "4. SEARCH for same C2 IP in all other host logs",
+            "5. NOTIFY incident response team",
+            "6. INITIATE forensic imaging of disk",
+            "7. REVIEW other workstations in same VLAN",
+            "8. DOCUMENT all actions with timestamps"
+        ],
+        "DATA_EXFILTRATION": [
+            "1. IDENTIFY what data was exfiltrated (file types, sensitivity)",
+            "2. CONTAIN - block outbound connection to cloud storage",
+            "3. PRESERVE all relevant logs for legal purposes",
+            "4. NOTIFY legal/compliance team (possible breach notification required)",
+            "5. DETERMINE attack vector that led to exfiltration",
+            "6. SEARCH for additional exfiltration paths",
+            "7. REVIEW DLP (Data Loss Prevention) rules",
+            "8. DOCUMENT for regulatory reporting"
+        ],
+        "PRIVILEGE_ESCALATION": [
+            "1. CONFIRM scope - which systems affected",
+            "2. RESET compromised credentials immediately",
+            "3. REVIEW all actions taken with elevated privileges",
+            "4. PATCH vulnerable service immediately (if CVE-based)",
+            "5. CHECK for persistence mechanisms installed",
+            "6. AUDIT privilege assignments across domain",
+            "7. ENABLE additional logging for privileged accounts",
+            "8. REPORT to CISO with timeline"
+        ]
+    }
+
+    def morning_briefing(self):
+        """SOC morning briefing — assess overnight alert queue."""
+        print("\n" + "=" * 65)
+        print("🔵 SOC MORNING BRIEFING —", datetime.now().strftime("%Y-%m-%d %H:%M"))
+        print("=" * 65)
+Severity summary
+        critical = sum(1 for a in self.SIMULATED_ALERTS if a["severity"] == "CRITICAL")
+        high = sum(1 for a in self.SIMULATED_ALERTS if a["severity"] == "HIGH")
+        medium = sum(1 for a in self.SIMULATED_ALERTS if a["severity"] == "MEDIUM")
+        low = sum(1 for a in self.SIMULATED_ALERTS if a["severity"] == "LOW")
+        
+        print(f"\n   Alert Queue Summary:")
+        print(f"   🔴 CRITICAL : {critical}")
+        print(f"   🟠 HIGH     : {high}")
+        print(f"   🟡 MEDIUM   : {medium}")
+        print(f"   🟢 LOW      : {low}")
+        print(f"   ─────────────────")
+        print(f"   TOTAL       : {len(self.SIMULATED_ALERTS)}")
+        
+        print(f"\n   ⚡ TOP PRIORITY: {critical} CRITICAL alerts require immediate attention!")
+        
+        return {"critical": critical, "high": high, "total": len(self.SIMULATED_ALERTS)}
+
+    def triage_alert(self, alert_id: str):
+        """Perform Tier-1 triage on an alert."""
+        alert = next((a for a in self.SIMULATED_ALERTS if a["id"] == alert_id), None)
+        if not alert:
+            print(f"Alert {alert_id} not found")
+            return
+        
+        print(f"\n{'=' * 65}")
+        print(f"🔍 TRIAGING ALERT: {alert_id}")
+        print(f"{'=' * 65}")
+        print(f"   Time       : {alert['time']}")
+        print(f"   Severity   : {'🔴' if alert['severity'] == 'CRITICAL' else '🟠' if alert['severity'] == 'HIGH' else '🟡'} {alert['severity']}")
+        print(f"   Type       : {alert['type']}")
+        print(f"   Source IP  : {alert['source_ip']}")
+        print(f"   Target     : {alert['target']}")
+        print(f"   Event Count: {alert['count']}")
+        print(f"   MITRE ATT&CK: {alert['mitre']}")
+        print(f"   Details    : {alert['details']}")
+Show relevant SIEM queries
+        print(f"\n   📊 RECOMMENDED SIEM QUERIES:")
+        print(f"   ┌─ Elastic KQL:")
+        print(f"   │  ip.address:\"{alert['source_ip']}\" AND @timestamp:[now-1h TO now]")
+        print(f"   └─ Splunk SPL:")
+        print(f"      index=* src_ip=\"{alert['source_ip']}\" | stats count by dest_ip, dest_port")
+Show playbook if available
+        if alert["type"] in self.PLAYBOOKS:
+            print(f"\n   📋 INCIDENT RESPONSE PLAYBOOK:")
+            for step in self.PLAYBOOKS[alert["type"]]:
+                print(f"   {step}")
+
+    def generate_incident_report(self, alert_id: str) -> str:
+        """Generate incident report template."""
+        alert = next((a for a in self.SIMULATED_ALERTS if a["id"] == alert_id), None)
+        if not alert:
+            return ""
+        
+        report = f"""
+╔══════════════════════════════════════════════════════════════╗
+║              INCIDENT RESPONSE REPORT                       ║
+╠══════════════════════════════════════════════════════════════╣
+║ Report ID:    IR-{datetime.now().strftime('%Y%m%d')}-{alert_id}           ║
+║ Date/Time:    {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} UTC               ║
+║ Severity:     {alert
+
+📋 Overview
+A comprehensive, infinite-depth cybersecurity learning system
+structured around the 11-step defensive security roadmap.
+
+🗺️ Roadmap
+1. Computer Fundamentals
+2. Networking Basics  
+3. Linux & Terminal
+4. Security Fundamentals
+5. Essential Tools (Nmap, Wireshark, Burp, Metasploit, Nessus)
+6. Programming & Scripting
+7. Web Application Security
+8. Hands-On Practice (TryHackMe, HTB, VulnHub)
+9. Blue Team & Defense (SOC, SIEM, IR, DFIR)
+10. Certifications (Security+, CEH, eJPT, OSCP, CISSP)
+11. Continuous Learning
+
+🚀 Quick Startbash
+git clone https://github.com/salmanyarema-png/The-Blue-Team-Master-Bible
+cd BlueTeamMasterBible
+python3 Vol01_Computer_Fundamentals/Ch01_Binary_Digital_Logic/labs/binary_analyzer.py
+📚 Free Resources
+- TryHackMe: https://tryhackme.com
+- HackTheBox: https://hackthebox.com
+- LetsDefend: https://letsdefend.io
+- CyberDefenders: https://cyberdefenders.org
+- MITRE ATT&CK: https://attack.mitre.org
+
+🎓 Certification Path
+Security+ → CEH or BTL1 → eJPT → OSCP → CISSP
+
+⚡ Daily Practice
+2 hours/day × 6 months = Job-ready SOC Analyst
+"""
+
+
+def main():
+    print("=" * 65)
+    print("🔵 Generating Blue Team Master Bible Structure...")
+    print("=" * 65)
+    base = os.getcwd()
+    create_structure(base, STRUCTURE)
+    print("\n" + "=" * 65)
+    print("✅ Complete! Push to GitHub:")
+    print("   git init && git add . && git commit -m 'Blue Team Bible'")
+    print("   git push origin main")
+    print("=" * 65)
+
+
+if name == "main":
+    main()
+
+📅 Your 6-Month Study Plan
+
+| Month | Focus | Goal |
+|-------|-------|------|
+| Month 1 | Vol 1–2 (Computer + Networking) | Foundations solid |
+| Month 2 | Vol 3–4 (Linux + Security Fundamentals) | Daily terminal practice |
+| Month 3 | Vol 5–6 (Tools + Scripting) | Build automation scripts |
+| Month 4 | Vol 7–8 (Web Security + Hands-On) | 50 TryHackMe rooms |
+| Month 5 | Vol 9 (Blue Team/SOC) | Build home lab with ELK |
+| Month 6 | Vol 10–11 (Certs + Community) | Take Security+ exam |
+
+🔗 Your Resources
+
+| Resource | Link | Priority |
+|----------|------|----------|
+| Your GitHub | salmanyarema-png | ⭐⭐⭐ |
+| Your Bible Repo | The-Blue-Team-Master-Bible | ⭐⭐⭐ |
+| TryHackMe SOC Path | tryhackme.com | ⭐⭐⭐ |
+| LetsDefend | letsdefend.io | ⭐⭐⭐ |
+| MITRE ATT&CK | attack.mitre.org | ⭐⭐⭐ |
+| Professor Messer | professormesser.com | ⭐⭐⭐ |
+| CyberDefenders | cyberdefenders.org | ⭐⭐ |
+| Hack The Box | hackthebox.com | ⭐⭐ |
+
+✅ What to Do RIGHT NOW
+
+1. 🚨 Rotate your SESSION_SECRET immediately (seen in your message above)
+2. Clone your repo: git clone https://github.com/salmanyarema-png/The-Blue-Team-Master-Bible
+3. Run the setup script: python3 setup_bible.py to generate all 11 volume folders
+4. Start Lab 1.1 with the binary analyzer above
+5. Join TryHackMe and start the SOC Level 1 path
+
+Tell me which Volume/Chapter to expand next and I'll generate infinite-depth content for it! 🔵
